@@ -35,34 +35,18 @@
     <a href="#about">Обо мне</a>
     <a href="#genres">Жанры</a>
     <a href="#services">Услуги</a>
+    <a href="articles.html">Статьи</a>
     <a href="#contact">Контакты</a>
     <button class="open-contact" type="button">Написать мне</button>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <img src="hero-map.png" alt="" class="hero-bg" aria-hidden="true">
-
-    <!-- Карта с реальными городами -->
-    <div class="hero-map" aria-hidden="true">
-      <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
-        <g class="map-dots">
-          <circle cx="520" cy="180" r="4" data-city="Grodno"/>
-          <circle cx="560" cy="200" r="4" data-city="Minsk"/>
-          <circle cx="470" cy="210" r="4" data-city="Warsaw"/>
-          <circle cx="500" cy="150" r="4" data-city="Vilnius"/>
-          <circle cx="420" cy="190" r="4" data-city="Berlin"/>
-          <circle cx="380" cy="220" r="4" data-city="Paris"/>
-          <circle cx="350" cy="170" r="4" data-city="London"/>
-          <circle cx="250" cy="230" r="4" data-city="New York"/>
-          <circle cx="820" cy="220" r="4" data-city="Tokyo"/>
-          <circle cx="600" cy="300" r="4" data-city="Dubai"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="hero-content">
+  <!-- ГЛАВНЫЙ ЭКРАН: фото на всю страницу + вспышка при входе -->
+  <section class="hero-full" id="heroFull">
+    <img src="about-camera.jpg" alt="Девушка с фотоаппаратом" class="hero-full-img" id="heroImg">
+    <span class="hero-flash" id="heroFlash" aria-hidden="true"></span>
+    <div class="hero-full-content">
       <h1>Ваш персональный фотограф в Беларуси</h1>
       <p>Гродно · выезды по городам и странам</p>
       <button class="open-contact" type="button">Обсудить съёмку</button>
@@ -71,25 +55,40 @@
 
   <section id="about" class="reveal">
     <h2>Обо мне</h2>
-    <div class="camera-stage" id="cameraStage">
-      <img src="about-camera.jpg" alt="Девушка с фотоаппаратом" class="camera-img" id="cameraImg">
-      <span class="camera-flash" id="cameraFlash" aria-hidden="true"></span>
-      <span class="camera-beam" aria-hidden="true"></span>
-    </div>
     <p>Снимаю по всему миру, готова к командировкам. Гродно — постоянная база, бывают выезды по городам и странам.</p>
     <p>Ваш личный фотограф, видеограф и мобилограф.</p>
+    <p>Готова к командировкам. Съёмка на iPhone или профессиональную камеру — выбор за вами. Обработка и RAW/NEF — решение за вами.</p>
   </section>
 
+  <!-- ЖАНРЫ: горизонтальная лента -->
   <section id="genres" class="reveal">
     <h2>Жанры</h2>
-    <ul class="genre-grid">
-      <li><img src="genre-wedding.jpg" alt="Свадьба"><span>Свадьбы</span></li>
-      <li><img src="genre-lifestyle.jpg" alt="Лайфстайл"><span>Лайфстайл / прогулка с фотографом</span></li>
-      <li><img src="genre-family.jpg" alt="Семейное фото"><span>Семейное / детское</span></li>
-      <li><img src="genre-architecture.jpg" alt="Архитектура"><span>Архитектура / недвижимость</span></li>
-      <li><img src="genre-portrait.jpg" alt="Портрет"><span>Портрет / индивидуальная съёмка</span></li>
-      <li><img src="genre-reportage.jpg" alt="Репортаж"><span>Репортаж</span></li>
-    </ul>
+    <div class="genre-scroll" role="region" aria-label="Жанры фотографии">
+      <article class="genre-card">
+        <img src="genre-wedding.jpg" alt="Свадьба">
+        <h3>Свадьбы</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-lifestyle.jpg" alt="Лайфстайл">
+        <h3>Лайфстайл / прогулка с фотографом</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-family.jpg" alt="Семейное фото">
+        <h3>Семейное / детское</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-architecture.jpg" alt="Архитектура">
+        <h3>Архитектура / недвижимость</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-portrait.jpg" alt="Портрет">
+        <h3>Портрет / индивидуальная съёмка</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-reportage.jpg" alt="Репортаж">
+        <h3>Репортаж</h3>
+      </article>
+    </div>
   </section>
 
   <section id="services" class="reveal">

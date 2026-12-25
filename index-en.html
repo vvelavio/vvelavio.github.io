@@ -35,33 +35,17 @@
     <a href="#about">About me</a>
     <a href="#genres">Genres</a>
     <a href="#services">Services</a>
+    <a href="articles-en.html">Articles</a>
     <a href="#contact">Contact</a>
     <button class="open-contact" type="button">Message me</button>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <img src="hero-map.png" alt="" class="hero-bg" aria-hidden="true">
-
-    <div class="hero-map" aria-hidden="true">
-      <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
-        <g class="map-dots">
-          <circle cx="520" cy="180" r="4" data-city="Grodno"/>
-          <circle cx="560" cy="200" r="4" data-city="Minsk"/>
-          <circle cx="470" cy="210" r="4" data-city="Warsaw"/>
-          <circle cx="500" cy="150" r="4" data-city="Vilnius"/>
-          <circle cx="420" cy="190" r="4" data-city="Berlin"/>
-          <circle cx="380" cy="220" r="4" data-city="Paris"/>
-          <circle cx="350" cy="170" r="4" data-city="London"/>
-          <circle cx="250" cy="230" r="4" data-city="New York"/>
-          <circle cx="820" cy="220" r="4" data-city="Tokyo"/>
-          <circle cx="600" cy="300" r="4" data-city="Dubai"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="hero-content">
+  <section class="hero-full" id="heroFull">
+    <img src="about-camera.jpg" alt="Woman holding a camera" class="hero-full-img" id="heroImg">
+    <span class="hero-flash" id="heroFlash" aria-hidden="true"></span>
+    <div class="hero-full-content">
       <h1>Your personal photographer in Belarus</h1>
       <p>Grodno · travel across cities and countries</p>
       <button class="open-contact" type="button">Discuss a shoot</button>
@@ -70,25 +54,39 @@
 
   <section id="about" class="reveal">
     <h2>About me</h2>
-    <div class="camera-stage" id="cameraStage">
-      <img src="about-camera.jpg" alt="Woman holding a camera" class="camera-img" id="cameraImg">
-      <span class="camera-flash" id="cameraFlash" aria-hidden="true"></span>
-      <span class="camera-beam" aria-hidden="true"></span>
-    </div>
     <p>I shoot worldwide, available for assignments. Grodno is my home base, with travel across cities and countries.</p>
     <p>Your personal photographer, videographer and mobile photographer.</p>
+    <p>Available for assignments. Shot on iPhone or a professional camera — your choice. Editing and RAW/NEF — your decision.</p>
   </section>
 
   <section id="genres" class="reveal">
     <h2>Genres</h2>
-    <ul class="genre-grid">
-      <li><img src="genre-wedding.jpg" alt="Wedding"><span>Weddings</span></li>
-      <li><img src="genre-lifestyle.jpg" alt="Lifestyle"><span>Lifestyle / walk with a photographer</span></li>
-      <li><img src="genre-family.jpg" alt="Family photo"><span>Family / children</span></li>
-      <li><img src="genre-architecture.jpg" alt="Architecture"><span>Architecture / real estate</span></li>
-      <li><img src="genre-portrait.jpg" alt="Portrait"><span>Portrait / individual session</span></li>
-      <li><img src="genre-reportage.jpg" alt="Reportage"><span>Reportage</span></li>
-    </ul>
+    <div class="genre-scroll" role="region" aria-label="Photography genres">
+      <article class="genre-card">
+        <img src="genre-wedding.jpg" alt="Wedding">
+        <h3>Weddings</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-lifestyle.jpg" alt="Lifestyle">
+        <h3>Lifestyle / walk with a photographer</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-family.jpg" alt="Family photo">
+        <h3>Family / children</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-architecture.jpg" alt="Architecture">
+        <h3>Architecture / real estate</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-portrait.jpg" alt="Portrait">
+        <h3>Portrait / individual session</h3>
+      </article>
+      <article class="genre-card">
+        <img src="genre-reportage.jpg" alt="Reportage">
+        <h3>Reportage</h3>
+      </article>
+    </div>
   </section>
 
   <section id="services" class="reveal">
