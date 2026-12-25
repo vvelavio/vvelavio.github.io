@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles — photography practice | Welavio</title>
+  <meta name="description" content="Practical photography articles: light, composition, posing, camera and iPhone settings. Tips from personal photographer Welavio.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="custom-cursor" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a href="index-en.html" class="logo">
+    <img src="welavio.JPEG" alt="Welavio — photographer">
+  </a>
+
+  <div class="lang-switch" role="group" aria-label="Site language">
+    <a href="articles.html" lang="ru">RU</a>
+    <a href="articles-en.html" lang="en" aria-current="page">EN</a>
+  </div>
+
+  <button class="menu-toggle" type="button"
+          aria-expanded="false" aria-controls="primary-menu">
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="visually-hidden">Menu</span>
+  </button>
+
+  <nav id="primary-menu" class="nav-list" aria-label="Main navigation">
+    <a href="index-en.html">Home</a>
+    <a href="index-en.html#about">About me</a>
+    <a href="index-en.html#genres">Genres</a>
+    <a href="index-en.html#services">Services</a>
+    <a href="articles-en.html" aria-current="page">Articles</a>
+    <a href="index-en.html#contact">Contact</a>
+    <button class="open-contact" type="button">Message me</button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <h1>Photography articles</h1>
+    <p>Practice: light, composition, posing, settings. Everything that helps you shoot better today.</p>
+  </section>
+
+  <section class="articles-list reveal">
+    <article class="article-card">
+      <h2>How to shoot on iPhone: 10 rules</h2>
+      <p>Grid, exposure, focus, portrait mode, RAW in ProRAW. Step by step — what to enable before shooting.</p>
+      <a href="article-iphone-en.html">Read →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Composition: rule of thirds and when to break it</h2>
+      <p>Why thirds work, how to build a frame with leading lines, and when symmetry is better.</p>
+      <a href="article-composition-en.html">Read →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Light: natural, backlight, flash</h2>
+      <p>How to read light in a frame, where to place the model, when to use flash and how to soften it.</p>
+      <a href="article-light-en.html">Read →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Posing: 15 simple poses for a walk</h2>
+      <p>What to do with your hands, where to look, how to move. Works for couples, solo and family shots.</p>
+      <a href="article-posing-en.html">Read →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>RAW vs JPEG: what to choose and when</h2>
+      <p>When RAW gives the most, when JPEG is faster. About NEF, conversion and storage.</p>
+      <a href="article-raw-en.html">Read →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Location: studio or street</h2>
+      <p>How to choose a place for the task: light, background, weather, time of day. Styling and color tips.</p>
+      <a href="article-location-en.html">Read →</a>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="welavio.JPEG" alt="Welavio">
+  <img src="unnamed.png" alt="">
+  <p>© Welavio — your personal photographer, videographer and mobile photographer</p>
+</footer>
+
+<dialog id="contact-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title" tabindex="-1">Leave your contacts or ask a question</h2>
+  <form method="dialog">
+    <label for="name">Your name</label>
+    <input id="name" type="text" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label>
+    <textarea id="message" rows="4"></textarea>
+    <button type="submit">Send</button>
+    <button type="button" class="close-dialog" aria-label="Close">×</button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

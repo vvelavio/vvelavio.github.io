@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статьи — практика фотографии | Welavio</title>
+  <meta name="description" content="Практические статьи о фотографии: свет, композиция, позирование, настройки камеры и iPhone. Советы от персонального фотографа Welavio.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="custom-cursor" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a href="index.html" class="logo">
+    <img src="welavio.JPEG" alt="Welavio — фотограф">
+  </a>
+
+  <div class="lang-switch" role="group" aria-label="Язык сайта">
+    <a href="articles.html" lang="ru" aria-current="page">RU</a>
+    <a href="articles-en.html" lang="en">EN</a>
+  </div>
+
+  <button class="menu-toggle" type="button"
+          aria-expanded="false" aria-controls="primary-menu">
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="visually-hidden">Меню</span>
+  </button>
+
+  <nav id="primary-menu" class="nav-list" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="index.html#about">Обо мне</a>
+    <a href="index.html#genres">Жанры</a>
+    <a href="index.html#services">Услуги</a>
+    <a href="articles.html" aria-current="page">Статьи</a>
+    <a href="index.html#contact">Контакты</a>
+    <button class="open-contact" type="button">Написать мне</button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <h1>Статьи о фотографии</h1>
+    <p>Практика: свет, композиция, позирование, настройки. Всё, что помогает снимать лучше уже сегодня.</p>
+  </section>
+
+  <section class="articles-list reveal">
+    <article class="article-card">
+      <h2>Как фотографировать на iPhone: 10 правил</h2>
+      <p>Сетка, экспозиция, фокус, портретный режим, RAW в ProRAW. Пошагово — что включить перед съёмкой.</p>
+      <a href="article-iphone.html">Читать →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Композиция: правило третей и когда его нарушать</h2>
+      <p>Почему трети работают, как строить кадр с ведущими линиями и когда симметрия лучше.</p>
+      <a href="article-composition.html">Читать →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Свет: естественный, контровой, вспышка</h2>
+      <p>Как читать свет в кадре, где ставить модель, когда включать вспышку и как её смягчить.</p>
+      <a href="article-light.html">Читать →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Позирование: 15 простых поз для прогулки</h2>
+      <p>Что делать руками, куда смотреть, как двигаться. Подходит для пар, соло и семейных кадров.</p>
+      <a href="article-posing.html">Читать →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>RAW vs JPEG: что выбрать и когда</h2>
+      <p>Когда RAW даёт максимум, а когда JPEG быстрее. Про NEF, конвертацию и хранение.</p>
+      <a href="article-raw.html">Читать →</a>
+    </article>
+
+    <article class="article-card">
+      <h2>Локация: студия или улица</h2>
+      <p>Как выбрать место под задачу: свет, фон, погода, время суток. Советы по стилю и цвету.</p>
+      <a href="article-location.html">Читать →</a>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="welavio.JPEG" alt="Welavio">
+  <img src="unnamed.png" alt="">
+  <p>© Welavio — ваш персональный фотограф, видеограф и мобилограф</p>
+</footer>
+
+<dialog id="contact-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title" tabindex="-1">Оставить контакты или задать вопрос</h2>
+  <form method="dialog">
+    <label for="name">Ваше имя</label>
+    <input id="name" type="text" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="message">Сообщение</label>
+    <textarea id="message" rows="4"></textarea>
+    <button type="submit">Отправить</button>
+    <button type="button" class="close-dialog" aria-label="Закрыть">×</button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
