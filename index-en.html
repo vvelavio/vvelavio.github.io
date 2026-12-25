@@ -1,150 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welavio — your personal photographer in Belarus</title>
-  <meta name="description" content="Personal photographer based in Grodno. Shooting worldwide, available for assignments. Weddings, lifestyle, portrait, architecture. iPhone or professional camera — your choice.">
-  <link rel="alternate" hreflang="ru" href="https://vvelavio.github.io/index.html">
-  <link rel="alternate" hreflang="en" href="https://vvelavio.github.io/index-en.html">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welavio — personal photographer in Grodno</title>
+<meta name="description" content="Welavio — personal photographer in Grodno. Based in Grodno, travelling to other cities and countries.">
+<link rel="alternate" hreflang="ru" href="https://vvelavio.github.io/">
+<link rel="alternate" hreflang="en" href="https://vvelavio.github.io/index-en.html">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="custom-cursor" aria-hidden="true"></div>
-
-<header class="site-header">
-  <a href="index-en.html" class="logo">
-    <img src="welavio.JPEG" alt="Welavio — photographer">
-  </a>
-
-  <div class="lang-switch" role="group" aria-label="Site language">
-    <a href="index.html" lang="ru">RU</a>
-    <a href="index-en.html" lang="en" aria-current="page">EN</a>
-  </div>
-
-  <button class="menu-toggle" type="button"
-          aria-expanded="false" aria-controls="primary-menu">
-    <span class="bar" aria-hidden="true"></span>
-    <span class="bar" aria-hidden="true"></span>
-    <span class="bar" aria-hidden="true"></span>
-    <span class="visually-hidden">Menu</span>
-  </button>
-
-  <nav id="primary-menu" class="nav-list" aria-label="Main navigation">
-    <a href="#about">About me</a>
-    <a href="#genres">Genres</a>
-    <a href="#services">Services</a>
-    <a href="articles-en.html">Articles</a>
-    <a href="#contact">Contact</a>
-    <button class="open-contact" type="button">Message me</button>
-  </nav>
+<div id="cur" aria-hidden="true"></div>
+<header>
+<a href="index-en.html"><img src="welavio.JPEG" alt="Welavio"></a>
+<nav><a href="#about">About</a><a href="#genres">Genres</a><a href="#services">Services</a><a href="#contacts">Contact</a></nav>
+<a href="index.html">RU</a>
+<button class="btn" data-open>Message me</button>
+<button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
-
 <main>
-  <section class="hero-full" id="heroFull">
-    <img src="about-camera.jpg" alt="Woman holding a camera" class="hero-full-img" id="heroImg">
-    <span class="hero-flash" id="heroFlash" aria-hidden="true"></span>
-    <div class="hero-full-content">
-      <h1>Your personal photographer in Belarus</h1>
-      <p>Grodno · travel across cities and countries</p>
-      <button class="open-contact" type="button">Discuss a shoot</button>
-    </div>
-  </section>
-
-  <section id="about" class="reveal">
-    <h2>About me</h2>
-    <p>I shoot worldwide, available for assignments. Grodno is my home base, with travel across cities and countries.</p>
-    <p>Your personal photographer, videographer and mobile photographer.</p>
-    <p>Available for assignments. Shot on iPhone or a professional camera — your choice. Editing and RAW/NEF — your decision.</p>
-  </section>
-
-  <section id="genres" class="reveal">
-    <h2>Genres</h2>
-    <div class="genre-scroll" role="region" aria-label="Photography genres">
-      <article class="genre-card">
-        <img src="genre-wedding.jpg" alt="Wedding">
-        <h3>Weddings</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-lifestyle.jpg" alt="Lifestyle">
-        <h3>Lifestyle / walk with a photographer</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-family.jpg" alt="Family photo">
-        <h3>Family / children</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-architecture.jpg" alt="Architecture">
-        <h3>Architecture / real estate</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-portrait.jpg" alt="Portrait">
-        <h3>Portrait / individual session</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-reportage.jpg" alt="Reportage">
-        <h3>Reportage</h3>
-      </article>
-    </div>
-  </section>
-
-  <section id="services" class="reveal">
-    <h2>Services</h2>
-    <table class="services-table">
-      <thead>
-        <tr><th>Service</th><th>Format</th><th>Includes</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Walk with a photographer</td><td>iPhone / camera</td><td>Shooting, styling advice, RAW/NEF</td></tr>
-        <tr><td>Wedding</td><td>Reportage + posed</td><td>Full day, editing</td></tr>
-        <tr><td>Portrait</td><td>Studio / street</td><td>Individual approach</td></tr>
-        <tr><td>Architecture / real estate</td><td>Camera</td><td>Editing, RAW/NEF</td></tr>
-        <tr><td>Video shooting</td><td>Camera / iPhone</td><td>Editing on request</td></tr>
-      </tbody>
-    </table>
-    <ul class="services-list">
-      <li>Shot on iPhone or a professional camera — your choice</li>
-      <li>Editing and RAW/NEF — your decision</li>
-      <li>Individual approach</li>
-      <li>Location choice: from studio to city bustle</li>
-      <li>Styling and color palette advice</li>
-      <li>Pinterest style — your choice</li>
-      <li>Video shooting available</li>
-      <li>Instant review of raw footage</li>
-    </ul>
-  </section>
-
-  <section id="contact" class="reveal">
-    <h2>Contact</h2>
-    <a href="https://www.instagram.com/welavio/" target="_blank" rel="noopener"
-       class="contact-icon" aria-label="Instagram welavio">Instagram</a>
-    <a href="mailto:vvelavio@gmail.com"
-       class="contact-icon" aria-label="Email vvelavio@gmail.com">vvelavio@gmail.com</a>
-    <button class="open-contact" type="button">Message me</button>
-  </section>
+<div class="hero">
+<img src="about-camera.jpg" alt="Woman holding a camera with its flash raised">
+<div class="flash" aria-hidden="true"></div>
+<div class="txt"><h1>Your personal photographer in Belarus</h1><p>Based in Grodno, travelling to other cities and countries</p><button class="btn" data-open>Discuss a shoot</button></div>
+</div>
+<section id="about" class="rv"><h2>About</h2><p class="lead">I am Welavio, a photographer, videographer and mobile shooter. I am based in Grodno, shoot worldwide and am ready to travel. iPhone or professional camera is your choice, and so is getting the RAW/NEF files.</p></section>
+<section id="genres" class="rv"><h2>Genres</h2><div class="feed" tabindex="0" role="region" aria-label="Genres"><figure><div><img src="wedding.jpg" alt="Weddings" loading="lazy" onerror="this.remove()"></div><figcaption>Weddings</figcaption></figure><figure><div><img src="lifestyle.jpg" alt="Lifestyle and photo walks" loading="lazy" onerror="this.remove()"></div><figcaption>Lifestyle and photo walks</figcaption></figure><figure><div><img src="family.jpg" alt="Family and kids" loading="lazy" onerror="this.remove()"></div><figcaption>Family and kids</figcaption></figure><figure><div><img src="architecture.jpg" alt="Architecture and real estate" loading="lazy" onerror="this.remove()"></div><figcaption>Architecture and real estate</figcaption></figure><figure><div><img src="portrait.jpg" alt="Portrait and personal" loading="lazy" onerror="this.remove()"></div><figcaption>Portrait and personal</figcaption></figure><figure><div><img src="report.jpg" alt="Reportage" loading="lazy" onerror="this.remove()"></div><figcaption>Reportage</figcaption></figure></div></section>
+<section id="services" class="rv"><h2>Services</h2><div class="table"><table><thead><tr><th scope="col">Service</th><th scope="col">Format</th><th scope="col">Included</th></tr></thead><tbody><tr><td>Photography</td><td>iPhone or camera</td><td>Location choice, shooting, editing</td></tr><tr><td>Video</td><td>iPhone or camera</td><td>Video shot for your purpose</td></tr><tr><td>Source files</td><td>RAW / NEF</td><td>If you want them</td></tr></tbody></table></div><ul><li>Personal approach</li><li>Locations from studio to busy streets</li><li>Advice on style and colour</li><li>Style based on your Pinterest references</li><li>See the raw material right away</li><li>Photo editing</li></ul></section>
+<section id="contacts" class="rv"><h2>Contact</h2><div class="contacts">
+<a class="icon" href="https://www.instagram.com/welavio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>@welavio</a>
+<a class="icon" href="mailto:vvelavio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>vvelavio@gmail.com</a>
+<button class="btn" data-open>Message me</button></div></section>
 </main>
-
-<footer class="site-footer">
-  <img src="welavio.JPEG" alt="Welavio">
-  <img src="unnamed.png" alt="">
-  <p>© Welavio — your personal photographer, videographer and mobile photographer</p>
-</footer>
-
-<dialog id="contact-dialog" aria-labelledby="dialog-title">
-  <h2 id="dialog-title" tabindex="-1">Leave your contacts or ask a question</h2>
-  <form method="dialog">
-    <label for="name">Your name</label>
-    <input id="name" type="text" autocomplete="name" required>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" required>
-    <label for="message">Message</label>
-    <textarea id="message" rows="4"></textarea>
-    <button type="submit">Send</button>
-    <button type="button" class="close-dialog" aria-label="Close">×</button>
-  </form>
+<footer><img src="welavio.JPEG" alt="Welavio"><img src="unnamed.png" alt=""><span>© 2026 Welavio</span></footer>
+<dialog aria-labelledby="dt">
+<button class="close" aria-label="Close">×</button>
+<h3 id="dt">Message me</h3>
+<form><label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn">Send email</button><p>Your email app will open.</p></form>
 </dialog>
-
 <script src="script.js"></script>
 </body>
 </html>

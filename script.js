@@ -1,137 +1,47 @@
-/* ---------- Кастомный курсор-кольцо ---------- */
-const cursorEl = document.querySelector('.custom-cursor');
-if (cursorEl && matchMedia('(min-width: 768px)').matches) {
-  let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
-  const ease = 0.18;
+// Всё управление эффектами
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
+// Вспышка: при загрузке фото и при наведении
+const flash = $('.flash'), photo = $('.hero>img');
+const fire = () => flash.classList.add('on');
+flash.addEventListener('animationend', () => flash.classList.remove('on'));
+photo.complete ? fire() : photo.addEventListener('load', fire);
+$('.hero').addEventListener('mouseenter', fire);
 
-  function loop() {
-    curX += (mouseX - curX) * ease;
-    curY += (mouseY - curY) * ease;
-    cursorEl.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
+// Бургер-меню
+const nav = $('nav'), burger = $('#burger');
+const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => menu(!nav.classList.contains('open'));
+nav.onclick = () => menu(false);
+
+// Боковая форма: <dialog> сам держит фокус и закрывается по Escape
+const dlg = $('dialog');
+$$('[data-open]').forEach(b => b.onclick = () => dlg.showModal());
+$('.close').onclick = () => dlg.close();
+dlg.querySelector('form').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  // Статический сайт: открываем почтовую программу с готовым письмом
+  location.href = 'mailto:vvelavio@gmail.com?subject=' + encodeURIComponent('Welavio: ' + f.get('name')) +
+    '&body=' + encodeURIComponent(f.get('message') + '\n\n' + f.get('email'));
+};
+
+// Лента: колесо мыши прокручивает вбок, пока есть куда
+const feed = $('.feed');
+feed.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = feed.scrollWidth - feed.clientWidth;
+  if ((e.deltaY > 0 && feed.scrollLeft < max - 1) || (e.deltaY < 0 && feed.scrollLeft > 0)) {
+    e.preventDefault(); feed.scrollLeft += e.deltaY;
   }
-  loop();
+}, { passive: false });
 
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => cursorEl.classList.add('is-hover'));
-    el.addEventListener('mouseleave', () => cursorEl.classList.remove('is-hover'));
-  });
-}
+// Появление секций
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .1 });
+$$('.rv').forEach(el => io.observe(el));
 
-/* ---------- Бургер-меню ---------- */
-const toggle = document.querySelector('.menu-toggle');
-const menu = document.getElementById(toggle?.getAttribute('aria-controls'));
-
-function setOpen(open) {
-  toggle.setAttribute('aria-expanded', String(open));
-  menu.classList.toggle('is-open', open);
-}
-
-if (toggle && menu) {
-  toggle.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-}
-
-/* ---------- Диалог ---------- */
-const dialog = document.getElementById('contact-dialog');
-if (dialog) {
-  const closeBtn = dialog.querySelector('.close-dialog');
-
-  document.querySelectorAll('.open-contact').forEach(btn => {
-    btn.addEventListener('click', () => dialog.showModal());
-  });
-
-  document.querySelectorAll('.contact-icon').forEach(icon => {
-    icon.addEventListener('click', (e) => {
-      if (icon.getAttribute('href')?.startsWith('mailto:')) return;
-      e.preventDefault();
-      dialog.showModal();
-    });
-  });
-
-  closeBtn?.addEventListener('click', () => dialog.close());
-
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
-}
-
-/* ---------- СПЛОШНАЯ ВСПЫШКА С КАМЕРЫ ---------- */
-const stage = document.getElementById('cameraStage');
-const cam = document.getElementById('cameraImg');
-const flash = document.getElementById('cameraFlash');
-
-let flashTimer = null;
-
-function fireFlash() {
-  if (!flash || !stage) return;
-  flash.classList.add('is-firing');
-  stage.classList.add('is-firing');
-
-  clearTimeout(flashTimer);
-  flashTimer = setTimeout(() => {
-    flash.classList.remove('is-firing');
-    stage.classList.remove('is-firing');
-  }, 1200); // сплошной свет держится 1.2 секунды
-}
-
-// при загрузке
-window.addEventListener('load', () => {
-  setTimeout(fireFlash, 400);
-});
-
-// повтор при наведении на камеру
-if (stage) {
-  stage.addEventListener('mouseenter', fireFlash);
-}
-
-// наклон камеры за мышью
-if (stage && cam) {
-  stage.addEventListener('mousemove', (e) => {
-    const rect = stage.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    cam.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`;
-  });
-
-  stage.addEventListener('mouseleave', () => {
-    cam.style.transform = '';
-  });
-}
-
-/* ---------- Появление секций при скролле ---------- */
-const revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  revealEls.forEach(el => io.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add('is-visible'));
-}
-
-/* ---------- Уважение к reduced motion ---------- */
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  if (flash) flash.remove();
-  if (cam) cam.style.transition = 'none';
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
-}
+// Курсор-кольцо с плавным следованием (lerp)
+const cur = $('#cur'); let x = -99, y = -99, cx = -99, cy = -99;
+addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button')); });
+(function loop() { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();

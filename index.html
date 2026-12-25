@@ -1,152 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welavio — ваш персональный фотограф в Беларуси</title>
-  <meta name="description" content="Персональный фотограф в Гродно. Съёмка по всему миру, командировки, свадьбы, лайфстайл, портрет, архитектура. iPhone или профессиональная камера — выбор за вами.">
-  <link rel="alternate" hreflang="ru" href="https://vvelavio.github.io/index.html">
-  <link rel="alternate" hreflang="en" href="https://vvelavio.github.io/index-en.html">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welavio — персональный фотограф в Гродно</title>
+<meta name="description" content="Welavio — персональный фотограф в Гродно. Гродно, выезды по городам и странам.">
+<link rel="alternate" hreflang="ru" href="https://vvelavio.github.io/">
+<link rel="alternate" hreflang="en" href="https://vvelavio.github.io/index-en.html">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="custom-cursor" aria-hidden="true"></div>
-
-<header class="site-header">
-  <a href="index.html" class="logo">
-    <img src="welavio.JPEG" alt="Welavio — фотограф">
-  </a>
-
-  <div class="lang-switch" role="group" aria-label="Язык сайта">
-    <a href="index.html" lang="ru" aria-current="page">RU</a>
-    <a href="index-en.html" lang="en">EN</a>
-  </div>
-
-  <button class="menu-toggle" type="button"
-          aria-expanded="false" aria-controls="primary-menu">
-    <span class="bar" aria-hidden="true"></span>
-    <span class="bar" aria-hidden="true"></span>
-    <span class="bar" aria-hidden="true"></span>
-    <span class="visually-hidden">Меню</span>
-  </button>
-
-  <nav id="primary-menu" class="nav-list" aria-label="Основная навигация">
-    <a href="#about">Обо мне</a>
-    <a href="#genres">Жанры</a>
-    <a href="#services">Услуги</a>
-    <a href="articles.html">Статьи</a>
-    <a href="#contact">Контакты</a>
-    <button class="open-contact" type="button">Написать мне</button>
-  </nav>
+<div id="cur" aria-hidden="true"></div>
+<header>
+<a href="index.html"><img src="welavio.JPEG" alt="Welavio"></a>
+<nav><a href="#about">Обо мне</a><a href="#genres">Жанры</a><a href="#services">Услуги</a><a href="#contacts">Контакты</a></nav>
+<a href="index-en.html">EN</a>
+<button class="btn" data-open>Написать мне</button>
+<button id="burger" aria-label="Меню" aria-expanded="false">☰</button>
 </header>
-
 <main>
-  <!-- ГЛАВНЫЙ ЭКРАН: фото на всю страницу + вспышка при входе -->
-  <section class="hero-full" id="heroFull">
-    <img src="about-camera.jpg" alt="Девушка с фотоаппаратом" class="hero-full-img" id="heroImg">
-    <span class="hero-flash" id="heroFlash" aria-hidden="true"></span>
-    <div class="hero-full-content">
-      <h1>Ваш персональный фотограф в Беларуси</h1>
-      <p>Гродно · выезды по городам и странам</p>
-      <button class="open-contact" type="button">Обсудить съёмку</button>
-    </div>
-  </section>
-
-  <section id="about" class="reveal">
-    <h2>Обо мне</h2>
-    <p>Снимаю по всему миру, готова к командировкам. Гродно — постоянная база, бывают выезды по городам и странам.</p>
-    <p>Ваш личный фотограф, видеограф и мобилограф.</p>
-    <p>Готова к командировкам. Съёмка на iPhone или профессиональную камеру — выбор за вами. Обработка и RAW/NEF — решение за вами.</p>
-  </section>
-
-  <!-- ЖАНРЫ: горизонтальная лента -->
-  <section id="genres" class="reveal">
-    <h2>Жанры</h2>
-    <div class="genre-scroll" role="region" aria-label="Жанры фотографии">
-      <article class="genre-card">
-        <img src="genre-wedding.jpg" alt="Свадьба">
-        <h3>Свадьбы</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-lifestyle.jpg" alt="Лайфстайл">
-        <h3>Лайфстайл / прогулка с фотографом</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-family.jpg" alt="Семейное фото">
-        <h3>Семейное / детское</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-architecture.jpg" alt="Архитектура">
-        <h3>Архитектура / недвижимость</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-portrait.jpg" alt="Портрет">
-        <h3>Портрет / индивидуальная съёмка</h3>
-      </article>
-      <article class="genre-card">
-        <img src="genre-reportage.jpg" alt="Репортаж">
-        <h3>Репортаж</h3>
-      </article>
-    </div>
-  </section>
-
-  <section id="services" class="reveal">
-    <h2>Услуги</h2>
-    <table class="services-table">
-      <thead>
-        <tr><th>Услуга</th><th>Формат</th><th>Что входит</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Прогулка с фотографом</td><td>iPhone / камера</td><td>Съёмка, советы по стилю, RAW/NEF</td></tr>
-        <tr><td>Свадьба</td><td>Репортаж + постановка</td><td>Полный день, обработка</td></tr>
-        <tr><td>Портрет</td><td>Студия / улица</td><td>Индивидуальный подход</td></tr>
-        <tr><td>Архитектура / недвижимость</td><td>Камера</td><td>Обработка, RAW/NEF</td></tr>
-        <tr><td>Видеосъёмка</td><td>Камера / iPhone</td><td>Монтаж по запросу</td></tr>
-      </tbody>
-    </table>
-    <ul class="services-list">
-      <li>Съёмка на iPhone или профессиональную камеру — выбор за вами</li>
-      <li>Обработка и RAW/NEF — решение за вами</li>
-      <li>Индивидуальный подход</li>
-      <li>Выбор локации: от студии до городской суеты</li>
-      <li>Советы по стилю и цветовой гамме</li>
-      <li>Стиль из Pinterest — ваш выбор</li>
-      <li>Возможна видеосъёмка</li>
-      <li>Просмотр сырого материала сразу</li>
-    </ul>
-  </section>
-
-  <section id="contact" class="reveal">
-    <h2>Контакты</h2>
-    <a href="https://www.instagram.com/welavio/" target="_blank" rel="noopener"
-       class="contact-icon" aria-label="Instagram welavio">Instagram</a>
-    <a href="mailto:vvelavio@gmail.com"
-       class="contact-icon" aria-label="Написать на vvelavio@gmail.com">vvelavio@gmail.com</a>
-    <button class="open-contact" type="button">Написать мне</button>
-  </section>
+<div class="hero">
+<img src="about-camera.jpg" alt="Девушка с фотоаппаратом и поднятой вспышкой">
+<div class="flash" aria-hidden="true"></div>
+<div class="txt"><h1>Ваш персональный фотограф в Беларуси</h1><p>Гродно, выезды по городам и странам</p><button class="btn" data-open>Обсудить съёмку</button></div>
+</div>
+<section id="about" class="rv"><h2>Обо мне</h2><p class="lead">Я Welavio: фотограф, видеограф и мобилограф. Моя база в Гродно, а снимаю я по всему миру и готова к командировкам. iPhone или профессиональная камера — выбираете вы. Нужны ли RAW/NEF, тоже решаете вы.</p></section>
+<section id="genres" class="rv"><h2>Жанры</h2><div class="feed" tabindex="0" role="region" aria-label="Жанры"><figure><div><img src="wedding.jpg" alt="Свадьбы" loading="lazy" onerror="this.remove()"></div><figcaption>Свадьбы</figcaption></figure><figure><div><img src="lifestyle.jpg" alt="Лайфстайл и прогулка с фотографом" loading="lazy" onerror="this.remove()"></div><figcaption>Лайфстайл и прогулка с фотографом</figcaption></figure><figure><div><img src="family.jpg" alt="Семейная и детская" loading="lazy" onerror="this.remove()"></div><figcaption>Семейная и детская</figcaption></figure><figure><div><img src="architecture.jpg" alt="Архитектура и недвижимость" loading="lazy" onerror="this.remove()"></div><figcaption>Архитектура и недвижимость</figcaption></figure><figure><div><img src="portrait.jpg" alt="Портрет и индивидуальная" loading="lazy" onerror="this.remove()"></div><figcaption>Портрет и индивидуальная</figcaption></figure><figure><div><img src="report.jpg" alt="Репортаж" loading="lazy" onerror="this.remove()"></div><figcaption>Репортаж</figcaption></figure></div></section>
+<section id="services" class="rv"><h2>Услуги</h2><div class="table"><table><thead><tr><th scope="col">Услуга</th><th scope="col">Формат</th><th scope="col">Что входит</th></tr></thead><tbody><tr><td>Фотосъёмка</td><td>iPhone или камера</td><td>Выбор локации, съёмка, обработка</td></tr><tr><td>Видеосъёмка</td><td>iPhone или камера</td><td>Съёмка видео под вашу задачу</td></tr><tr><td>Исходники</td><td>RAW / NEF</td><td>По вашему желанию</td></tr></tbody></table></div><ul><li>Индивидуальный подход</li><li>Локации от студии до городской суеты</li><li>Советы по стилю и цвету</li><li>Стиль по вашим референсам из Pinterest</li><li>Сырой материал можно посмотреть сразу</li><li>Обработка фотографий</li></ul></section>
+<section id="contacts" class="rv"><h2>Контакты</h2><div class="contacts">
+<a class="icon" href="https://www.instagram.com/welavio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>@welavio</a>
+<a class="icon" href="mailto:vvelavio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>vvelavio@gmail.com</a>
+<button class="btn" data-open>Написать мне</button></div></section>
 </main>
-
-<footer class="site-footer">
-  <img src="welavio.JPEG" alt="Welavio">
-  <img src="unnamed.png" alt="">
-  <p>© Welavio — ваш персональный фотограф, видеограф и мобилограф</p>
-</footer>
-
-<dialog id="contact-dialog" aria-labelledby="dialog-title">
-  <h2 id="dialog-title" tabindex="-1">Оставить контакты или задать вопрос</h2>
-  <form method="dialog">
-    <label for="name">Ваше имя</label>
-    <input id="name" type="text" autocomplete="name" required>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" required>
-    <label for="message">Сообщение</label>
-    <textarea id="message" rows="4"></textarea>
-    <button type="submit">Отправить</button>
-    <button type="button" class="close-dialog" aria-label="Закрыть">×</button>
-  </form>
+<footer><img src="welavio.JPEG" alt="Welavio"><img src="unnamed.png" alt=""><span>© 2026 Welavio</span></footer>
+<dialog aria-labelledby="dt">
+<button class="close" aria-label="Закрыть">×</button>
+<h3 id="dt">Написать мне</h3>
+<form><label>Имя<input name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Сообщение<textarea name="message" rows="5" required></textarea></label>
+<button class="btn">Отправить письмо</button><p>Откроется ваша почтовая программа.</p></form>
 </dialog>
-
 <script src="script.js"></script>
 </body>
 </html>
