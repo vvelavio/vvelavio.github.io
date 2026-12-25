@@ -45,3 +45,16 @@ dialog .btn{margin-top:20px}.close{float:right;background:none;border:0;color:va
 @media(pointer:fine){#cur{display:block}}
 @media(max-width:860px){#burger{display:block}header .btn{display:none}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px 5vw;background:var(--bg)}nav.open{display:flex}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flash,#cur{display:none}.js .rv{opacity:1;transform:none;transition:none}}
+/* Дополнения */
+.hero{height:calc(100svh - 66px)}
+.priv{margin-top:28px}
+.feed div{aspect-ratio:3/4}.feed img{object-fit:contain}
+tbody th{color:var(--text)}
+.map{position:relative;margin-bottom:28px}.map img{width:100%;height:auto;min-height:150px}
+.map i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d7ff3fcc}100%{box-shadow:0 0 0 18px #d7ff3f00}}
+dialog{margin:auto 0 0 auto;height:auto;max-height:90dvh;border-radius:20px 0 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.toc{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:30px}article{margin-bottom:70px;max-width:900px}article h2{font-size:clamp(28px,4vw,48px)}
+@media(max-width:600px){header{gap:12px;padding:10px 4vw}th,td{display:block;border:0;padding:4px 0}thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid #333}}
+@media(prefers-reduced-motion:reduce){.flash{display:block}.flash.on{animation:soft 2s ease}.map i{animation:none}}
+@keyframes soft{30%,60%{opacity:.45}}

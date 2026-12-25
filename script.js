@@ -45,3 +45,14 @@ $$('.rv').forEach(el => io.observe(el));
 const cur = $('#cur'); let x = -99, y = -99, cx = -99, cy = -99;
 addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button')); });
 (function loop() { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+
+// Вспышка: по касанию на телефоне и при возврате на страницу
+if (flash) {
+  $('.hero').addEventListener('pointerdown', e => e.target.closest('button') || fire());
+  addEventListener('pageshow', e => e.persisted && fire());
+}
+// Клик по подложке закрывает форму
+if (dlg) dlg.addEventListener('mousedown', e => {
+  const r = dlg.getBoundingClientRect();
+  if (e.target === dlg && (e.clientX < r.left || e.clientY < r.top)) dlg.close();
+});
