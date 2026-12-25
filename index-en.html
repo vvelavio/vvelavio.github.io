@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welavio — your personal photographer in Belarus</title>
+  <meta name="description" content="Personal photographer based in Grodno. Shooting worldwide, available for assignments. Weddings, lifestyle, portrait, architecture. iPhone or professional camera — your choice.">
+  <link rel="alternate" hreflang="ru" href="https://vvelavio.github.io/index.html">
+  <link rel="alternate" hreflang="en" href="https://vvelavio.github.io/index-en.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="custom-cursor" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a href="index-en.html" class="logo">
+    <img src="welavio.JPEG" alt="Welavio — photographer">
+  </a>
+
+  <div class="lang-switch" role="group" aria-label="Site language">
+    <a href="index.html" lang="ru">RU</a>
+    <a href="index-en.html" lang="en" aria-current="page">EN</a>
+  </div>
+
+  <button class="menu-toggle" type="button"
+          aria-expanded="false" aria-controls="primary-menu">
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="visually-hidden">Menu</span>
+  </button>
+
+  <nav id="primary-menu" class="nav-list" aria-label="Main navigation">
+    <a href="#about">About me</a>
+    <a href="#genres">Genres</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <button class="open-contact" type="button">Message me</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="hero-map.png" alt="" class="hero-bg" aria-hidden="true">
+
+    <div class="hero-map" aria-hidden="true">
+      <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
+        <g class="map-dots">
+          <circle cx="200" cy="220" r="4"/>
+          <circle cx="300" cy="260" r="4"/>
+          <circle cx="450" cy="180" r="4"/>
+          <circle cx="520" cy="240" r="4"/>
+          <circle cx="640" cy="200" r="4"/>
+          <circle cx="720" cy="280" r="4"/>
+          <circle cx="820" cy="230" r="4"/>
+          <circle cx="380" cy="300" r="4"/>
+          <circle cx="600" cy="320" r="4"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <h1>Your personal photographer in Belarus</h1>
+      <p>Grodno · travel across cities and countries</p>
+      <button class="open-contact" type="button">Discuss a shoot</button>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <div class="camera-stage" id="cameraStage">
+      <img src="about-camera.jpg" alt="Woman holding a camera" class="camera-img" id="cameraImg">
+      <span class="camera-flash" id="cameraFlash" aria-hidden="true"></span>
+    </div>
+    <p>I shoot worldwide, available for assignments. Grodno is my home base, with travel across cities and countries.</p>
+    <p>Your personal photographer, videographer and mobile photographer.</p>
+  </section>
+
+  <section id="genres">
+    <h2>Genres</h2>
+    <ul class="genre-grid">
+      <li><img src="genre-wedding.jpg" alt="Wedding"><span>Weddings</span></li>
+      <li><img src="genre-lifestyle.jpg" alt="Lifestyle"><span>Lifestyle / walk with a photographer</span></li>
+      <li><img src="genre-family.jpg" alt="Family photo"><span>Family / children</span></li>
+      <li><img src="genre-architecture.jpg" alt="Architecture"><span>Architecture / real estate</span></li>
+      <li><img src="genre-portrait.jpg" alt="Portrait"><span>Portrait / individual session</span></li>
+      <li><img src="genre-reportage.jpg" alt="Reportage"><span>Reportage</span></li>
+    </ul>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <table class="services-table">
+      <thead>
+        <tr><th>Service</th><th>Format</th><th>Includes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Walk with a photographer</td><td>iPhone / camera</td><td>Shooting, styling advice, RAW/NEF</td></tr>
+        <tr><td>Wedding</td><td>Reportage + posed</td><td>Full day, editing</td></tr>
+        <tr><td>Portrait</td><td>Studio / street</td><td>Individual approach</td></tr>
+        <tr><td>Architecture / real estate</td><td>Camera</td><td>Editing, RAW/NEF</td></tr>
+        <tr><td>Video shooting</td><td>Camera / iPhone</td><td>Editing on request</td></tr>
+      </tbody>
+    </table>
+    <ul class="services-list">
+      <li>Shot on iPhone or a professional camera — your choice</li>
+      <li>Editing and RAW/NEF — your decision</li>
+      <li>Individual approach</li>
+      <li>Location choice: from studio to city bustle</li>
+      <li>Styling and color palette advice</li>
+      <li>Pinterest style — your choice</li>
+      <li>Video shooting available</li>
+      <li>Instant review of raw footage</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <a href="https://www.instagram.com/welavio/" target="_blank" rel="noopener"
+       class="contact-icon" aria-label="Instagram welavio">Instagram</a>
+    <a href="mailto:vvelavio@gmail.com"
+       class="contact-icon" aria-label="Email vvelavio@gmail.com">vvelavio@gmail.com</a>
+    <button class="open-contact" type="button">Message me</button>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="welavio.JPEG" alt="Welavio">
+  <img src="unnamed.png" alt="">
+  <p>© Welavio — your personal photographer, videographer and mobile photographer</p>
+</footer>
+
+<dialog id="contact-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title" tabindex="-1">Leave your contacts or ask a question</h2>
+  <form method="dialog">
+    <label for="name">Your name</label>
+    <input id="name" type="text" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label>
+    <textarea id="message" rows="4"></textarea>
+    <button type="submit">Send</button>
+    <button type="button" class="close-dialog" aria-label="Close">×</button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
