@@ -18,7 +18,9 @@ body {
   background: var(--bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  cursor: none;
 }
+@media (max-width: 767px) { body { cursor: auto; } }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -28,18 +30,21 @@ a { color: inherit; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* ---------- Кастомный курсор ---------- */
+/* ---------- Кастомный курсор-кольцо ---------- */
 .custom-cursor {
   position: fixed; top: 0; left: 0;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: var(--ink);
+  width: 28px; height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
   pointer-events: none; z-index: 9999;
   will-change: transform;
-  transition: width .2s, height .2s, background .2s, border .2s;
+  transition: width .2s, height .2s, background .2s, border-color .2s;
+  transform: translate(-50%, -50%);
 }
 .custom-cursor.is-hover {
-  width: 24px; height: 24px;
-  background: transparent; border: 2px solid var(--ink);
+  width: 48px; height: 48px;
+  background: rgba(0,0,0,.06);
+  border-color: var(--accent);
 }
 @media (max-width: 767px) { .custom-cursor { display: none; } }
 
@@ -97,17 +102,17 @@ a { color: inherit; }
   overflow: hidden;
   text-align: center;
   color: #fff;
-  background: #111; /* тёмный фон под карту и точки */
+  background: #0b0b0b;
 }
 .hero-bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: brightness(.55) grayscale(.4);
+  filter: brightness(.5) grayscale(.3);
   z-index: 0;
 }
 
-/* Живые точки по странам */
+/* Живые точки по городам */
 .hero-map {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -124,10 +129,11 @@ a { color: inherit; }
 }
 .map-dots circle:nth-child(2n) { animation-delay: .6s; }
 .map-dots circle:nth-child(3n) { animation-delay: 1.2s; }
+.map-dots circle:nth-child(4n) { animation-delay: 1.8s; }
 
 @keyframes dot-pulse {
   0%, 100% { opacity: .3; transform: scale(1); }
-  50%      { opacity: 1;  transform: scale(1.6); }
+  50%      { opacity: 1;  transform: scale(1.7); }
 }
 
 .hero-content {
@@ -151,13 +157,25 @@ main > section + section { border-top: 1px solid var(--line); }
 
 h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 1.5rem; }
 
-/* ---------- Камера с вспышкой ---------- */
+/* ---------- Появление секций ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Камера + СПЛОШНАЯ ВСПЫШКА ---------- */
 .camera-stage {
   position: relative;
   perspective: 800px;
   display: inline-block;
   margin-bottom: 1.5rem;
   max-width: 420px;
+  overflow: visible;
 }
 
 .camera-img {
@@ -168,51 +186,86 @@ h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 1.5rem; }
   transition: transform 0.08s ease-out;
   will-change: transform;
   filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15));
+  position: relative;
+  z-index: 2;
 }
 
+/* Ядро вспышки — точка на камере */
 .camera-flash {
   position: absolute;
   top: 11%;
   left: 50%;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center center;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .1s ease, transform .25s cubic-bezier(.2,.8,.3,1);
+  mix-blend-mode: screen;
   background: radial-gradient(circle,
     rgba(255,255,255,1) 0%,
-    rgba(255,255,255,0.85) 25%,
-    rgba(255,255,255,0) 70%);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(1);
-  pointer-events: none;
-  transition: opacity 0.05s ease, transform 0.05s ease;
-  z-index: 2;
-  mix-blend-mode: screen;
+    rgba(255,255,255,.95) 25%,
+    rgba(255,255,255,.6) 50%,
+    rgba(255,255,255,0) 75%);
+  border-radius: 50%;
+  filter: blur(1px);
 }
 
 .camera-flash.is-firing {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(14);
+  transform: translate(-50%, -50%) scale(10);
 }
 
+/* Сплошной световой луч от вспышки вниз/в сторону */
+.camera-beam {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: 900px;
+  height: 900px;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle,
+    rgba(255,255,255,.9) 0%,
+    rgba(255,255,255,.55) 18%,
+    rgba(255,255,255,.2) 38%,
+    rgba(255,255,255,0) 65%);
+  border-radius: 50%;
+  transition: opacity .2s ease, transform .5s cubic-bezier(.1,.9,.2,1);
+}
+
+.camera-stage.is-firing .camera-beam {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Ореол вокруг всей камеры */
 .camera-stage.is-firing::after {
   content: "";
   position: absolute;
-  inset: -30%;
+  inset: -40%;
   border-radius: 50%;
   background: radial-gradient(circle,
-    rgba(255,255,255,0.75) 0%,
-    rgba(255,255,255,0) 60%);
+    rgba(255,255,255,.85) 0%,
+    rgba(255,255,255,.4) 35%,
+    rgba(255,255,255,0) 70%);
   opacity: 0;
-  animation: flash-halo 0.5s ease-out;
+  animation: flash-halo .8s ease-out;
   pointer-events: none;
   z-index: 1;
   mix-blend-mode: screen;
 }
 
 @keyframes flash-halo {
-  0%   { opacity: 0;    transform: scale(0.6); }
-  15%  { opacity: 0.95; transform: scale(1);   }
-  100% { opacity: 0;    transform: scale(1.5); }
+  0%   { opacity: 0;   transform: scale(.6); }
+  10%  { opacity: 1;   transform: scale(1);  }
+  100% { opacity: 0;   transform: scale(1.8); }
 }
 
 /* ---------- Сетка жанров ---------- */
@@ -333,5 +386,6 @@ dialog button[type="submit"] {
   html { scroll-behavior: auto; }
   .custom-cursor { display: none; }
   .map-dots circle { animation: none; opacity: .8; }
+  .reveal { opacity: 1; transform: none; }
   * { transition: none !important; }
 }

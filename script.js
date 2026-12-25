@@ -1,18 +1,18 @@
-/* ---------- Кастомный курсор ---------- */
+/* ---------- Кастомный курсор-кольцо ---------- */
 const cursorEl = document.querySelector('.custom-cursor');
 if (cursorEl && matchMedia('(min-width: 768px)').matches) {
   let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
-  const ease = 0.15;
+  const ease = 0.18;
 
   window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX - cursorEl.offsetWidth / 2;
-    mouseY = e.clientY - cursorEl.offsetHeight / 2;
+    mouseX = e.clientX;
+    mouseY = e.clientY;
   });
 
   function loop() {
     curX += (mouseX - curX) * ease;
     curY += (mouseY - curY) * ease;
-    cursorEl.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+    cursorEl.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
     requestAnimationFrame(loop);
   }
   loop();
@@ -69,25 +69,36 @@ if (dialog) {
   });
 }
 
-/* ---------- Вспышка с камеры + наклон ---------- */
+/* ---------- СПЛОШНАЯ ВСПЫШКА С КАМЕРЫ ---------- */
 const stage = document.getElementById('cameraStage');
 const cam = document.getElementById('cameraImg');
 const flash = document.getElementById('cameraFlash');
 
+let flashTimer = null;
+
 function fireFlash() {
-  if (!flash) return;
+  if (!flash || !stage) return;
   flash.classList.add('is-firing');
   stage.classList.add('is-firing');
-  setTimeout(() => {
+
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => {
     flash.classList.remove('is-firing');
     stage.classList.remove('is-firing');
-  }, 80);
+  }, 1200); // сплошной свет держится 1.2 секунды
 }
 
+// при загрузке
 window.addEventListener('load', () => {
-  setTimeout(fireFlash, 300);
+  setTimeout(fireFlash, 400);
 });
 
+// повтор при наведении на камеру
+if (stage) {
+  stage.addEventListener('mouseenter', fireFlash);
+}
+
+// наклон камеры за мышью
 if (stage && cam) {
   stage.addEventListener('mousemove', (e) => {
     const rect = stage.getBoundingClientRect();
@@ -101,7 +112,26 @@ if (stage && cam) {
   });
 }
 
+/* ---------- Появление секций при скролле ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => io.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('is-visible'));
+}
+
+/* ---------- Уважение к reduced motion ---------- */
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   if (flash) flash.remove();
   if (cam) cam.style.transition = 'none';
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
 }
