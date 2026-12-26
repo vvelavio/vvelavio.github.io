@@ -58,3 +58,34 @@ dialog{margin:auto 0 0 auto;height:auto;max-height:90dvh;border-radius:20px 0 0 
 @media(max-width:600px){header{gap:12px;padding:10px 4vw}th,td{display:block;border:0;padding:4px 0}thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid #333}}
 @media(prefers-reduced-motion:reduce){.flash{display:block}.flash.on{animation:soft 2s ease}.map i{animation:none}}
 @keyframes soft{30%,60%{opacity:.45}}
+/* Кнопка доступности */
+#a11y{position:fixed;left:max(10px,env(safe-area-inset-left));top:50%;z-index:30}
+#a11y-btn{width:52px;height:52px;border-radius:50%;background:var(--acc);border:2px solid #000;cursor:pointer;padding:10px}
+#a11y svg{width:100%;height:100%;fill:none;stroke:#000;stroke-width:2.2;stroke-linecap:round}
+#a11y-menu:not([hidden]){position:absolute;left:62px;top:-90px;width:230px;display:grid;gap:8px;padding:12px;background:var(--card);border:1px solid #888;border-radius:12px}
+#a11y-menu button{min-height:44px;background:var(--bg);color:var(--text);border:1px solid #888;border-radius:8px;font:600 16px system-ui;cursor:pointer}
+#a11y-menu [aria-pressed=true]{background:var(--acc);color:#000}
+.a-contrast{--bg:#000;--card:#000;--text:#fff;--muted:#fff;--acc:#ff0}
+.a-contrast .hero:after{background:#000a}.a-contrast header{background:#000}
+.a-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.a-still .flash,.a-still #cur{display:none!important}.a-still .rv{opacity:1;transform:none}
+.a-links a{text-decoration:underline!important}
+#a11y-menu:not([hidden]){top:-180px;max-height:70vh;overflow-y:auto}
+
+/* Карта */
+.mapbox{margin:0 -5vw 28px;overflow-x:auto;background:radial-gradient(ellipse at 55% 35%,#1c1f12,#0b0b0b 70%)}
+.geo{display:block;width:100%;min-width:820px;height:auto}
+.geo .land{fill:url(#dots)}
+.geo line{stroke:#d7ff3f66;stroke-width:.7}
+.geo circle{fill:var(--acc)}.geo pattern circle{fill:#77776f}
+.geo .ring{fill:none;stroke:var(--acc);transform-box:fill-box;transform-origin:center;animation:ring 2s var(--d) infinite}
+.geo .arc{fill:none;stroke:var(--acc);stroke-width:1;opacity:.55;stroke-dasharray:1}
+.geo text{fill:var(--text);font:600 13px system-ui;text-anchor:middle;paint-order:stroke;stroke:#0b0b0b;stroke-width:3px}
+.geo:not(.go) .pin,.geo:not(.go) .arc{opacity:0}
+.geo.go .pin{animation:appear .7s var(--d) backwards}
+.geo.go .arc{animation:draw 1.6s var(--d) backwards}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes ring{from{opacity:1}to{transform:scale(4);opacity:0}}
+.a-still .geo .pin,.a-still .geo .arc{opacity:1}
+@media(prefers-reduced-motion:reduce){.geo *{animation:none!important}.geo .pin,.geo:not(.go) .pin{opacity:1}}
